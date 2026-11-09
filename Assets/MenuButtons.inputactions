@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "MenuButtons",
+    "maps": [
+        {
+            "name": "MenuButtons",
+            "id": "c510c320-0a9a-44f0-a473-28f707e5323e",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "7504ae6a-ff4f-4d74-ad11-e79c460d71a9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "d13ac702-350e-4299-a959-26637358f77a",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
