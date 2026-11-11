@@ -1,0 +1,6 @@
+﻿ID,SPEAKER_ID,en-US,en-GB
+INTRO_1,FLESH,It been long time since last feast. You feed me?,"Terribly sorry to be a bother, old chap, but it’s been simply ages since my last proper feast. I don’t suppose you’d be frightfully kind and furnish me with a spot of supper? I’m absolutely famished, and it would be ever so jolly decent of you."
+INTRO_2.1,PLAYER,Yes?,Yes (British)?
+INTRO_3.1,FLESH,Good…,Oh good heavens! I cannot thank you enough. Please proceed with haste down the hall to the left.
+INTRO_2..2,PLAYER,No?,I regret to inform you that I simply cannot accept this request.
+INTRO_3.2,FLESH,:(,"Oh bother. I understand your predicament, and I extend my greatest sympathies, but that just won’t do. If you would kindly proceed down the hall to your left, I’m sure we could work out a solution to this crossroads."
