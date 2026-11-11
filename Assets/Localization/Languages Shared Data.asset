@@ -43,6 +43,18 @@ MonoBehaviour:
     m_Key: ui.pause.restart
     m_Metadata:
       m_Items: []
+  - m_Id: 301492267909120
+    m_Key: ui.yes.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 301495258447872
+    m_Key: ui.no.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 326885481906176
+    m_Key: ui.win
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

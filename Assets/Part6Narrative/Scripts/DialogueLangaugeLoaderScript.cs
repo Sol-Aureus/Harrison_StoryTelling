@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
@@ -17,25 +18,31 @@ public class DialogueLangaugeLoaderScript : MonoBehaviour
     private Dictionary<string, int> languageIndex;
 
     //
-    private int languageSelected = 0;
+    private int languageSelected;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        // If the instance doesn't exist, make this one the instance
-        if (!instance)
+        if (instance != null)
         {
-            instance = this;
+            Destroy(gameObject);
+            return;
         }
-        else
-        {
-            // Otherwise kill itself
-            Destroy(this);
-        }
+
+        instance = this;
         DontDestroyOnLoad(gameObject);
 
-        LoadDialogue();
+        LoadDialogue(); // builds languageIndex and loadedDialogue first
+    }
+
+    IEnumerator Start()
+    {
+        if (instance != this) yield break;
+
+        // Wait for Localization to finish initializing before touching locales
+        yield return LocalizationSettings.InitializationOperation;
+
+        SelectLaguage("en-US");
+        Debug.Log($"Language changed to {languageSelected}");
     }
 
     // This function will recieve and ID and return the string of the selected language that corrisponds to it
@@ -66,19 +73,22 @@ public class DialogueLangaugeLoaderScript : MonoBehaviour
     //
     public void SelectLaguage(string languageID)
     {
-        // Find the locale with the specific ID and set it as the selected one
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(languageID);
+        var locale = LocalizationSettings.AvailableLocales.GetLocale(languageID);
+        if (locale == null)
+        {
+            Debug.LogError($"Locale {languageID} isn't in the Available Locales list.");
+            return;
+        }
+        LocalizationSettings.SelectedLocale = locale;
 
-        // If we can get the value with the specific ID
         if (languageIndex.TryGetValue(languageID, out int value))
         {
-            // We set the language to the selected ID
+            Debug.Log($"Language changed to {languageID} with index {value}");
             languageSelected = value;
             return;
         }
 
-        // Otherwise throw an error
-        Debug.LogError($"{this.gameObject} couldn't change langauge. Language ID: {languageID} does not exists.");
+        Debug.LogError($"{gameObject} couldn't change language. Language ID: {languageID} does not exist.");
     }
 
     private void LoadDialogue()
